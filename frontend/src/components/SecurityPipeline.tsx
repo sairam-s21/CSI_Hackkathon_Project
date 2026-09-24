@@ -30,13 +30,15 @@ function SecurityPipeline({ analyzed = false }: SecurityPipelineProps) {
         </p>
       </div>
 
-      <div className="grid grid-cols-8 gap-2">
+      <div className="grid grid-cols-4 sm:grid-cols-8 gap-x-2 gap-y-6">
         {steps.map((step, index) => (
           <div key={step.number} className="relative">
-            
-            {/* Connector */}
+
+            {/* Connector — only drawn on the single-row (sm+) layout; on the
+               4-per-row mobile grid, the visual break between rows makes a
+               horizontal connector misleading, so it's hidden there. */}
             {index < steps.length - 1 && (
-              <div className="absolute top-5 left-[calc(50%+18px)] w-[calc(100%-12px)] h-px bg-slate-700" />
+              <div className="hidden sm:block absolute top-5 left-[calc(50%+18px)] w-[calc(100%-12px)] h-px bg-slate-700" />
             )}
 
             {/* Step */}

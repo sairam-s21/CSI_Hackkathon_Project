@@ -13,6 +13,12 @@ import Policies from './pages/Policies'
 function App() {
   const [page, setPage] = useState('dashboard')
   const [analyzed, setAnalyzed] = useState(false)
+  const [sidebarOpen, setSidebarOpen] = useState(false)
+
+  const navigate = (next: string) => {
+    setPage(next)
+    setSidebarOpen(false)
+  }
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex">
@@ -21,7 +27,9 @@ function App() {
 
       <Sidebar
         page={page}
-        setPage={setPage}
+        setPage={navigate}
+        open={sidebarOpen}
+        onClose={() => setSidebarOpen(false)}
       />
 
       {/* ================= MAIN AREA ================= */}
@@ -30,11 +38,11 @@ function App() {
 
         {/* ================= HEADER ================= */}
 
-        <Header />
+        <Header onMenuClick={() => setSidebarOpen(true)} />
 
         {/* ================= PAGE CONTENT ================= */}
 
-        <section className="p-8">
+        <section className="p-4 sm:p-6 lg:p-8">
 
           <div className="max-w-7xl mx-auto">
 

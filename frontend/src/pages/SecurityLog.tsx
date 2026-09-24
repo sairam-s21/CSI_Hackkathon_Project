@@ -47,7 +47,7 @@ function SecurityLog() {
         </p>
       </div>
 
-      <div className="grid grid-cols-4 gap-4 mb-8">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
         <Stat title="Total Events" value={logs.length} />
         <Stat title="Allowed" value={allowed} color="text-emerald-400" />
         <Stat title="Constrained" value={flagged} color="text-amber-400" />
@@ -60,46 +60,50 @@ function SecurityLog() {
           <p className="text-xs text-slate-500 mt-1">Decisions recorded by the intent security layer</p>
         </div>
 
-        <div className="grid grid-cols-[1.2fr_1.5fr_80px_120px_1.4fr] gap-4 px-6 py-3 bg-slate-950/50 border-b border-slate-800">
-          <p className="text-[10px] text-slate-500 uppercase tracking-wider">Agent</p>
-          <p className="text-[10px] text-slate-500 uppercase tracking-wider">Intent</p>
-          <p className="text-[10px] text-slate-500 uppercase tracking-wider">Risk</p>
-          <p className="text-[10px] text-slate-500 uppercase tracking-wider">Decision</p>
-          <p className="text-[10px] text-slate-500 uppercase tracking-wider">Violations</p>
-        </div>
+        <div className="overflow-x-auto">
+          <div className="min-w-[680px]">
+            <div className="grid grid-cols-[1.2fr_1.5fr_80px_120px_1.4fr] gap-4 px-6 py-3 bg-slate-950/50 border-b border-slate-800">
+              <p className="text-[10px] text-slate-500 uppercase tracking-wider">Agent</p>
+              <p className="text-[10px] text-slate-500 uppercase tracking-wider">Intent</p>
+              <p className="text-[10px] text-slate-500 uppercase tracking-wider">Risk</p>
+              <p className="text-[10px] text-slate-500 uppercase tracking-wider">Decision</p>
+              <p className="text-[10px] text-slate-500 uppercase tracking-wider">Violations</p>
+            </div>
 
-        {logs.map((log, index) => (
-          <div
-            key={`${log.id}-${log.timestamp}-${index}`}
-            className={`grid grid-cols-[1.2fr_1.5fr_80px_120px_1.4fr] gap-4 px-6 py-5 items-center ${
-              index !== logs.length - 1 ? 'border-b border-slate-800' : ''
-            }`}
-          >
-            <p className="text-xs text-slate-400">{log.agentId}</p>
-            <p className="text-sm line-clamp-2">{log.userIntent}</p>
-            <span
-              className={`text-xs font-medium ${
-                (log.riskScore || 0) >= 75 ? 'text-red-400' : (log.riskScore || 0) >= 30 ? 'text-amber-400' : 'text-emerald-400'
-              }`}
-            >
-              {log.riskScore ?? '--'}
-            </span>
-            <span
-              className={`text-xs font-medium ${
-                log.decision === 'ALLOW'
-                  ? 'text-emerald-400'
-                  : log.decision === 'BLOCK'
-                    ? 'text-red-400'
-                    : 'text-amber-400'
-              }`}
-            >
-              {displayDecision(log.decision)}
-            </span>
-            <p className="text-xs text-slate-400">
-              {[...(log.policyViolations || []), ...(log.behaviorFlags || [])].join(', ') || 'None'}
-            </p>
+            {logs.map((log, index) => (
+              <div
+                key={`${log.id}-${log.timestamp}-${index}`}
+                className={`grid grid-cols-[1.2fr_1.5fr_80px_120px_1.4fr] gap-4 px-6 py-5 items-center ${
+                  index !== logs.length - 1 ? 'border-b border-slate-800' : ''
+                }`}
+              >
+                <p className="text-xs text-slate-400">{log.agentId}</p>
+                <p className="text-sm line-clamp-2">{log.userIntent}</p>
+                <span
+                  className={`text-xs font-medium ${
+                    (log.riskScore || 0) >= 75 ? 'text-red-400' : (log.riskScore || 0) >= 30 ? 'text-amber-400' : 'text-emerald-400'
+                  }`}
+                >
+                  {log.riskScore ?? '--'}
+                </span>
+                <span
+                  className={`text-xs font-medium ${
+                    log.decision === 'ALLOW'
+                      ? 'text-emerald-400'
+                      : log.decision === 'BLOCK'
+                        ? 'text-red-400'
+                        : 'text-amber-400'
+                  }`}
+                >
+                  {displayDecision(log.decision)}
+                </span>
+                <p className="text-xs text-slate-400">
+                  {[...(log.policyViolations || []), ...(log.behaviorFlags || [])].join(', ') || 'None'}
+                </p>
+              </div>
+            ))}
           </div>
-        ))}
+        </div>
 
         {logs.length === 0 && (
           <div className="px-6 py-16 text-center">

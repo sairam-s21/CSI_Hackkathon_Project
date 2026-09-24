@@ -33,7 +33,7 @@ function DecisionPanel({
 
   return (
     <div
-      className={`mt-6 border rounded-xl p-8 text-center ${
+      className={`mt-6 border rounded-xl p-5 sm:p-8 text-center ${
         isBlocked
           ? 'border-red-900 bg-red-950/20'
           : isFlagged

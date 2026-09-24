@@ -300,7 +300,7 @@ function Analyze({ analyzed, setAnalyzed }: AnalyzeProps) {
             Actual Transaction — what the agent is about to submit
           </label>
 
-          <div className="mt-3 grid grid-cols-4 gap-3">
+          <div className="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-3">
 
             <select
               value={transaction.type}
@@ -471,7 +471,7 @@ function Analyze({ analyzed, setAnalyzed }: AnalyzeProps) {
 
           {/* ================= INTENT VS TRANSACTION ================= */}
 
-          <div className="grid grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
 
             {/* Stated Intent */}
 
@@ -630,7 +630,7 @@ function Analyze({ analyzed, setAnalyzed }: AnalyzeProps) {
             ]}
           />
 
-          <div className="grid grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             <div className="border border-slate-800 bg-slate-900/50 rounded-xl p-6">
               <p className="text-xs text-slate-500 uppercase tracking-wider">Graduated autonomy</p>
               <h3 className="text-lg font-medium mt-3 capitalize">

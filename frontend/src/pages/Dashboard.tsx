@@ -45,7 +45,7 @@ function Dashboard() {
         </p>
       )}
 
-      <div className="grid grid-cols-4 gap-4 mb-8">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
         <Metric title="Transactions" value={String(overview?.total ?? 0)} description="Analyzed by ARIA" />
         <Metric title="Allowed" value={String(overview?.allowed ?? 0)} description="Autonomous execution" />
         <Metric title="Constrained" value={String(overview?.constrained ?? 0)} description="Delayed / extra verification" />

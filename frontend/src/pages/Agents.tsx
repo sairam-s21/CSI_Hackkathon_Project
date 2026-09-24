@@ -41,17 +41,17 @@ function Agents() {
       <div className="grid gap-4">
         {agents.map((agent) => (
           <div key={agent.agent_id} className="border border-slate-800 bg-slate-900/50 rounded-xl p-6">
-            <div className="flex justify-between items-start">
-              <div>
+            <div className="flex flex-wrap justify-between items-start gap-3">
+              <div className="min-w-0">
                 <p className="text-lg font-medium">{agent.role}</p>
                 <p className="text-xs text-slate-500 mt-1 font-mono">{agent.agent_id}</p>
               </div>
-              <span className="text-xs text-emerald-400 border border-emerald-900 rounded-full px-3 py-1">
+              <span className="text-xs text-emerald-400 border border-emerald-900 rounded-full px-3 py-1 shrink-0">
                 ACTIVE
               </span>
             </div>
 
-            <div className="grid grid-cols-2 gap-4 mt-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
               <Info label="Allowed Assets" value={agent.allowed_assets?.join(', ')} />
               <Info label="Maximum Transaction" value={`$${agent.max_transaction_amount}`} />
               <Info label="Approved Contracts" value={agent.approved_contracts?.join(', ')} />

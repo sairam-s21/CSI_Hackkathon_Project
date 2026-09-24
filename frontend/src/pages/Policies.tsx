@@ -30,7 +30,7 @@ function Policies() {
         </p>
       </div>
 
-      <div className="grid grid-cols-3 gap-4 mb-8">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
         <div className="border border-slate-800 bg-slate-900/50 rounded-xl p-5">
           <p className="text-xs text-slate-500 uppercase tracking-wide">Active Policies</p>
           <p className="text-3xl font-semibold mt-3">{policies.length}</p>
@@ -57,13 +57,13 @@ function Policies() {
             key={policy.name}
             className={`px-6 py-5 ${index !== policies.length - 1 ? 'border-b border-slate-800' : ''}`}
           >
-            <div className="flex items-start justify-between">
-              <div>
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div className="min-w-0">
                 <p className="text-sm font-medium">{policy.name}</p>
                 <p className="text-xs text-slate-500 mt-1 max-w-2xl">{policy.description}</p>
                 <p className="text-sm text-slate-300 mt-3">{policy.rule}</p>
               </div>
-              <div className="flex items-center gap-3 ml-6">
+              <div className="flex items-center gap-3">
                 <span
                   className={`text-[10px] font-medium px-2.5 py-1 rounded-full border ${
                     policy.severity === 'CRITICAL'

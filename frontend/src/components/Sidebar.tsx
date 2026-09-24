@@ -1,32 +1,55 @@
 interface SidebarProps {
   page: string
   setPage: (page: string) => void
+  open: boolean
+  onClose: () => void
 }
 
-function Sidebar({ page, setPage }: SidebarProps) {
+function Sidebar({ page, setPage, open, onClose }: SidebarProps) {
   return (
-    <aside className="w-64 border-r border-slate-800 bg-slate-950 flex flex-col">
+    <>
+      {/* Mobile overlay — tapping it closes the drawer */}
+      {open && (
+        <div
+          className="fixed inset-0 z-30 bg-black/60 md:hidden"
+          onClick={onClose}
+        />
+      )}
+
+      <aside
+        className={`w-64 border-r border-slate-800 bg-slate-950 flex flex-col fixed inset-y-0 left-0 z-40 transform transition-transform duration-200 ease-in-out md:static md:translate-x-0 ${
+          open ? 'translate-x-0' : '-translate-x-full'
+        }`}
+      >
 
       {/* Logo */}
-      <div className="h-16 px-6 flex items-center border-b border-slate-800">
-        <div className="flex items-center gap-3">
+      <div className="h-16 px-6 flex items-center justify-between border-b border-slate-800">
+        <div className="flex items-center gap-3 min-w-0">
 
-          <div className="w-8 h-8 rounded-lg bg-white text-slate-950 flex items-center justify-center font-bold">
+          <div className="w-8 h-8 shrink-0 rounded-lg bg-white text-slate-950 flex items-center justify-center font-bold">
             A
           </div>
 
-          <div>
+          <div className="min-w-0">
             <h1 className="font-semibold tracking-tight">
               ARIA
             </h1>
-            <p className="text-[10px] text-slate-500 tracking-wider">
+            <p className="text-[10px] text-slate-500 tracking-wider truncate">
                 Autonomous Risk & Intent Authorization
             </p>
-            
+
 
           </div>
 
         </div>
+
+        <button
+          onClick={onClose}
+          aria-label="Close menu"
+          className="md:hidden shrink-0 w-8 h-8 flex items-center justify-center rounded-lg text-slate-400 hover:bg-slate-900 hover:text-white"
+        >
+          ✕
+        </button>
       </div>
 
 
@@ -154,7 +177,8 @@ function Sidebar({ page, setPage }: SidebarProps) {
 
       </div>
 
-    </aside>
+      </aside>
+    </>
   )
 }
 

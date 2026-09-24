@@ -38,7 +38,7 @@ function Transactions() {
         <p className="text-sm text-amber-400 mb-4">Could not load transactions: {error}</p>
       )}
 
-      <div className="grid grid-cols-4 gap-4 mb-8">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
         <Metric title="Total Transactions" value={transactions.length.toString()} description="Recent activity" />
         <Metric title="Allowed" value={allowed.toString()} description="Passed security checks" valueClass="text-emerald-400" />
         <Metric title="Constrained" value={flagged.toString()} description="Delayed / extra verification" valueClass="text-amber-400" />
@@ -51,49 +51,53 @@ function Transactions() {
           <p className="text-xs text-slate-500 mt-1">Security decisions applied to agent transactions</p>
         </div>
 
-        <div className="grid grid-cols-[90px_1.4fr_1.4fr_100px_110px_110px] gap-4 px-6 py-3 bg-slate-950/50 border-b border-slate-800">
-          <Column label="Time" />
-          <Column label="Agent" />
-          <Column label="Intent" />
-          <Column label="Type" />
-          <Column label="Amount" />
-          <Column label="Decision" />
-        </div>
-
-        {transactions.map((tx, index) => (
-          <div
-            key={`${tx.id}-${tx.timestamp}-${index}`}
-            className={`grid grid-cols-[90px_1.4fr_1.4fr_100px_110px_110px] gap-4 px-6 py-5 items-center ${
-              index !== transactions.length - 1 ? 'border-b border-slate-800' : ''
-            }`}
-          >
-            <span className="text-xs font-mono text-slate-500">
-              {tx.timestamp ? new Date(tx.timestamp).toLocaleTimeString() : '--'}
-            </span>
-            <span className="text-xs text-slate-300">{tx.agentId}</span>
-            <div>
-              <p className="text-sm font-medium line-clamp-2">{tx.userIntent}</p>
-              <p className="text-xs text-slate-500 mt-1">Risk score: {tx.riskScore ?? 'n/a'}</p>
+        <div className="overflow-x-auto">
+          <div className="min-w-[720px]">
+            <div className="grid grid-cols-[90px_1.4fr_1.4fr_100px_110px_110px] gap-4 px-6 py-3 bg-slate-950/50 border-b border-slate-800">
+              <Column label="Time" />
+              <Column label="Agent" />
+              <Column label="Intent" />
+              <Column label="Type" />
+              <Column label="Amount" />
+              <Column label="Decision" />
             </div>
-            <span className="text-[10px] text-slate-400 border border-slate-700 rounded-md px-2 py-1 w-fit uppercase">
-              {tx.transaction?.type || 'n/a'}
-            </span>
-            <span className={`text-sm ${tx.transaction?.amount === 'unlimited' ? 'text-red-400' : 'text-slate-300'}`}>
-              {tx.transaction?.amount ?? 'n/a'}
-            </span>
-            <span
-              className={`text-xs font-medium ${
-                tx.decision === 'ALLOW'
-                  ? 'text-emerald-400'
-                  : tx.decision === 'BLOCK'
-                    ? 'text-red-400'
-                    : 'text-amber-400'
-              }`}
-            >
-              {displayDecision(tx.decision)}
-            </span>
+
+            {transactions.map((tx, index) => (
+              <div
+                key={`${tx.id}-${tx.timestamp}-${index}`}
+                className={`grid grid-cols-[90px_1.4fr_1.4fr_100px_110px_110px] gap-4 px-6 py-5 items-center ${
+                  index !== transactions.length - 1 ? 'border-b border-slate-800' : ''
+                }`}
+              >
+                <span className="text-xs font-mono text-slate-500">
+                  {tx.timestamp ? new Date(tx.timestamp).toLocaleTimeString() : '--'}
+                </span>
+                <span className="text-xs text-slate-300">{tx.agentId}</span>
+                <div>
+                  <p className="text-sm font-medium line-clamp-2">{tx.userIntent}</p>
+                  <p className="text-xs text-slate-500 mt-1">Risk score: {tx.riskScore ?? 'n/a'}</p>
+                </div>
+                <span className="text-[10px] text-slate-400 border border-slate-700 rounded-md px-2 py-1 w-fit uppercase">
+                  {tx.transaction?.type || 'n/a'}
+                </span>
+                <span className={`text-sm ${tx.transaction?.amount === 'unlimited' ? 'text-red-400' : 'text-slate-300'}`}>
+                  {tx.transaction?.amount ?? 'n/a'}
+                </span>
+                <span
+                  className={`text-xs font-medium ${
+                    tx.decision === 'ALLOW'
+                      ? 'text-emerald-400'
+                      : tx.decision === 'BLOCK'
+                        ? 'text-red-400'
+                        : 'text-amber-400'
+                  }`}
+                >
+                  {displayDecision(tx.decision)}
+                </span>
+              </div>
+            ))}
           </div>
-        ))}
+        </div>
 
         {transactions.length === 0 && (
           <div className="px-6 py-16 text-center text-sm text-slate-500">
